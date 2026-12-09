@@ -1,0 +1,656 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DALC</name>
+    </assembly>
+    <members>
+        <member name="T:Kesco.Lib.DALC.DBCommand">
+            <summary>
+                Класс для работы с Sql-командами
+            </summary>
+        </member>
+        <member name="F:Kesco.Lib.DALC.DBCommand.ParamsIn">
+            <summary>
+                Словарь входящих параметров
+            </summary>
+        </member>
+        <member name="F:Kesco.Lib.DALC.DBCommand.ParamsOut">
+            <summary>
+                Словарь исходящих параметров
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBCommand.Appointment">
+            <summary>
+                Цель, назначение или описание команды
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBCommand.EntityId">
+            <summary>
+                Код сущности
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBCommand.ConnectionString">
+            <summary>
+                Строка подключения
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBCommand.Text">
+            <summary>
+                Текст запроса
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBCommand.Type">
+            <summary>
+                Тип выполняемого запроса;
+            </summary>
+        </member>
+        <member name="T:Kesco.Lib.DALC.DBFieldAttribute">
+            <summary>
+                Класс, реализующий возможность отметки поля класса как поля в таблице БД
+            </summary>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBFieldAttribute.#ctor(System.String,System.Object)">
+            <summary>
+                Данный конструктор использовать только для инициализации поля первичного ключа
+            </summary>
+            <param name="fieldName">Название поля первичного ключа</param>
+            <param name="defaultValue">Значение по-умолчанию</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBFieldAttribute.#ctor(System.String,System.String,System.Boolean,System.Boolean)">
+            <summary>
+                Конструктор для любого поля, кроме первичного ключа
+            </summary>
+            <param name="fieldName">Название поля БД</param>
+            <param name="paramName">Название параметра в sql-запросе</param>
+            <param name="isUpdateble">Поле является обновляемым</param>
+            <param name="isLinkParent">Ссылка на родительскую таблицу</param>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBFieldAttribute.FieldName">
+            <summary>
+                Название поля БД
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBFieldAttribute.ParamName">
+            <summary>
+                Название поля БД
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBFieldAttribute.IsPK">
+            <summary>
+                Поле является первичным ключом
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBFieldAttribute.IsLinkParent">
+            <summary>
+                Поле является cсылку на родительскую таблицу
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBFieldAttribute.IsUpdateble">
+            <summary>
+                Поле является обновляемым
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBFieldAttribute.Ordinal">
+            <summary>
+                Порядковый номер колонки в запросе
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBFieldAttribute.DefaultValue">
+            <summary>
+                Значение по-умолчанию
+            </summary>
+        </member>
+        <member name="T:Kesco.Lib.DALC.BinderDBFieldAttribute">
+            <summary>
+                Класс, реализующий возможность отметки поля Binder как поля в таблице БД
+            </summary>
+        </member>
+        <member name="M:Kesco.Lib.DALC.BinderDBFieldAttribute.#ctor(System.String)">
+            <summary>
+                Конструктор для любого поля, кроме первичного ключа
+            </summary>
+            <param name="fieldName">Название поля БД</param>
+        </member>
+        <member name="T:Kesco.Lib.DALC.DBManager">
+            <summary>
+                Объект управления подключениями и запросами к БД
+            </summary>
+        </member>
+        <member name="T:Kesco.Lib.DALC.DBManager.ParameterTypes">
+            <summary>
+                Enum, описывающий типы данных
+            </summary>
+        </member>
+        <member name="F:Kesco.Lib.DALC.DBManager.ParameterTypes.Int32">
+            <summary>
+                Int32
+            </summary>
+        </member>
+        <member name="F:Kesco.Lib.DALC.DBManager.ParameterTypes.Decimal">
+            <summary>
+                Decimal
+            </summary>
+        </member>
+        <member name="F:Kesco.Lib.DALC.DBManager.ParameterTypes.String">
+            <summary>
+                String
+            </summary>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBManager.GetStringValue(System.Enum)">
+            <summary>
+                Получение текстового значения Enum
+            </summary>
+            <param name="value">Enum</param>
+            <returns>Текствого значени Enum</returns>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBManager.GetReaderValue(Kesco.Lib.DALC.DBReader,System.Type,System.Int32)">
+            <summary>
+                Получение значение из DBReader
+            </summary>
+            <param name="dbReader">DBReader</param>
+            <param name="type">Тип значения</param>
+            <param name="ordinal">Порядок колонки</param>
+            <returns>Значение</returns>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBManager.FillQueryArgsCollection(System.Collections.Generic.Dictionary{System.String,System.Object},System.Data.SqlClient.SqlCommand)">
+            <summary>
+                Обработка и добавление в запрос параметров
+            </summary>
+            <param name="args">Коллекция параметров</param>
+            <param name="cmd">Запрос к БД с подключением</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBManager.GetData(System.String,System.String)">
+            <summary>
+                Выполнение переданного sql
+            </summary>
+            <param name="sql">Текст запроса, который необходимо выполнить</param>
+            <param name="cn">Строка подключения</param>
+            <returns>Возвращает DataTable с результами запроса</returns>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBManager.GetData(System.String,System.String,System.Data.CommandType,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+                Выполнение переданного sql
+            </summary>
+            <param name="sql">Текст запроса, который необходимо выполнить</param>
+            <param name="cn">Строка подключения</param>
+            <param name="ctype">Тип sql-команды</param>
+            <param name="args">Словарь с параметрами: Название параметра с @; значение параметра</param>
+            <returns>Возвращает DataTable с результами запроса</returns>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBManager.GetData(System.String,System.String,System.Data.CommandType,System.Collections.Generic.Dictionary{System.String,System.Object},System.Int32@,System.Int32@,System.Int32@,System.Int32@,System.Boolean,System.String)">
+            <summary>
+                Выполнение переданного sql
+            </summary>
+            <param name="sql">Текст запроса, который необходимо выполнить</param>
+            <param name="cn">Строка подключения</param>
+            <param name="ctype">Тип sql-команды</param>
+            <param name="args">Словарь с параметрами: Название параметра с @; значение параметра</param>
+            <param name="_pageNum">Номер текущей страницы на форме списка</param>
+            <param name="_itemsPerPage">Количество выводимых записей на страницу</param>
+            <param name="_pageCount">Общее количество страниц</param>
+            <param name="_sRez">Количество найденных записей</param>
+            <returns>Возвращает DataTable с результами запроса</returns>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBManager.GetData(System.String,System.String,System.Data.CommandType,System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Specialized.StringCollection,System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.Type},System.Collections.Generic.Dictionary{System.String,System.Boolean},System.Collections.Generic.Dictionary{System.String,System.Decimal},System.Int32@,System.Int32@,System.Int32@,System.Int32@,System.Boolean,System.String)">
+            <summary>
+                Выполнение переданного sql
+            </summary>
+            <param name="sql">Текст запроса, который необходимо выполнить</param>
+            <param name="cn">Строка подключения</param>
+            <param name="ctype">Тип sql-команды</param>
+            <param name="args">Словарь с параметрами: Название параметра с @; значение параметра</param>
+            <param name="localParams">Дополнительные параметры фильтрации, ограничения которых накладываются без учета args</param>
+            <param name="_sort">Порядок сортировки заданный пользователем</param>
+            <param name="_defaultSort">Порядок сортировки по-умолчанию</param>
+            <param name="columnList">Словарь с названием и типом колонок, которые возвращает sql</param>
+            <param name="groupByList">
+                Словарь c колонками, по которым возможна группировка. Значением записи в словаре является
+                флаг о необходимости группировки по данному полю
+            </param>
+            <param name="sumList">Словарь c колонками, по которым необходимо суммирование значений</param>
+            <param name="_pageNum">Номер текущей страницы на форме списка</param>
+            <param name="_itemsPerPage">Количество выводимых записей на страницу</param>
+            <param name="_pageCount">Общее количество страниц</param>
+            <param name="_sRez">Количество найденных записей</param>
+            <returns>Возвращает DataTable с результами запроса</returns>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBManager.ExecuteNonQuery(System.String,System.Data.CommandType,System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.Dictionary{System.String,System.Object},System.Int32)">
+            <summary>
+                Выполнить SQL инструкцию.
+            </summary>
+            <param name="comdText">Текст запроса или название ХП</param>
+            <param name="type">Тип команыды - текст или хранимая процедура</param>
+            <param name="cn">Строка соединения</param>
+            <param name="parameters">Входные значения</param>
+            <param name="parametersOut">Выходные параметры, для хп автоматически формируется возвращаемое значение(@RETURN_VALUE)</param>
+            <param name="timeout">Timeout выполнения в секундах</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBManager.ExecuteNonQuery(System.String,System.Data.CommandType,System.String,System.Collections.Generic.IEnumerable{System.Data.SqlClient.SqlParameter},System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+                Выполнить SQL инструкцию. Используется, когда необходимо указывать дополнительные параметры для SqlParameter -ов
+            </summary>
+            <param name="comdText">Текст запроса или название ХП</param>
+            <param name="type">Тип команыды - текст или хранимая процедура</param>
+            <param name="cn">Строка соединения</param>
+            <param name="parameters">Входные значения в виде SqlParameter</param>
+            <param name="parametersOut">Выходные параметры, для хп автоматически формируется возвращаемое значение(@RETURN_VALUE)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBManager.ExecuteNonQuery(System.String,System.Int32,System.Data.CommandType,System.String,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+                Выполнить SQL инструкцию.
+            </summary>
+            <param name="comdText">Текст запроса или название ХП</param>
+            <param name="id">Один единственный параметр @id</param>
+            <param name="type">Тип команыды - текст или хранимая процедура</param>
+            <param name="cn">Строка соединения</param>
+            <param name="parametersOut">Выходные параметры, для хп автоматически формируется возвращаемое значение(@RETURN_VALUE)</param>
+            <remarks>Перегрузка сделана для работы с одним единственным параметром @id</remarks>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBManager.ExecuteScalar(System.String,System.Data.CommandType,System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+                Выполняет запрос и возвращает первый столбец первой строки результирующего набора, возвращаемого запросом.
+                Дополнительные столбцы и строки игнорируются.
+            </summary>
+            <param name="comdText">Текст запроса или название ХП</param>
+            <param name="type">Тип команыды - текст или хранимая процедура</param>
+            <param name="cn">Строка соединения</param>
+            <param name="parameters">Входные значения</param>
+            <param name="parametersOut">Выходные параметры, для хп автоматически формируется возвращаемое значение(@RETURN_VALUE)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBManager.ExecuteScalar(System.String,System.Int32,System.Data.CommandType,System.String,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+                Выполняет запрос и возвращает первый столбец первой строки результирующего набора, возвращаемого запросом.
+                Дополнительные столбцы и строки игнорируются.
+            </summary>
+            <param name="comdText">Текст запроса или название ХП</param>
+            <param name="id">Один единственный параметр @id</param>
+            <param name="type">Тип команыды - текст или хранимая процедура</param>
+            <param name="cn">Строка соединения</param>
+            <param name="parametersOut">Выходные параметры, для хп автоматически формируется возвращаемое значение(@RETURN_VALUE)</param>
+            <remarks>Перегрузка сделана для работы с одним единственным параметром @id</remarks>
+        </member>
+        <member name="T:Kesco.Lib.DALC.DBReader">
+            <summary>
+                Класс абстрагирует работу с несколькими классами SqlDataReader и SqlConnection, объединяя их в единое целое.
+            </summary>
+            <remarks>
+                Паттерн проектирования "фасад". Рекомендуется использовать в конструкции "using"
+                Существует программа, преобразования запроса или ХП в класс сущности и начитки данных:
+                https://titan.kescom.com:8443/svn/web/GeneratorORM
+            </remarks>
+            <example>
+                Примеры использования и юнит тесты: Kesco.App.UnitTests.DalcTests.DalcTest
+            </example>
+        </member>
+        <member name="F:Kesco.Lib.DALC.DBReader._connect">
+            <summary>
+                Предоставляет подключение к базе данных SQL Server.
+            </summary>
+        </member>
+        <member name="F:Kesco.Lib.DALC.DBReader._parametersOut">
+            <summary>
+                Хранит ссылку на выходные праметры
+            </summary>
+        </member>
+        <member name="F:Kesco.Lib.DALC.DBReader._command">
+            <summary>
+                Представляет инструкцию Transact-SQL или хранимую процедуру, выполняемую над базой данных SQL Server
+            </summary>
+        </member>
+        <member name="F:Kesco.Lib.DALC.DBReader._reader">
+            <summary>
+                Предоставляет способ чтения потока строк последовательного доступа из базы данных SQL Server
+            </summary>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.#ctor(System.String,System.Data.CommandType,System.String,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+                Конструктор DBReader
+            </summary>
+            <param name="comdText">Текст запроса или название ХП</param>
+            <param name="type">Тип команыды - текст или хранимая процедура</param>
+            <param name="connectionString">Строка подключения</param>
+            <param name="parameters">Входные значения</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.#ctor(System.String,System.Data.CommandType,System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+                Конструктор DBReader
+            </summary>
+            <remarks>
+                Для получения OUTPUT параметров необходимо принудительно закрыть ридер - вызвать метод Close(),
+                до закрытия параметры остаются без значения, это происходит по тому что Return и OUTPUT параметры
+                формируются по окончанию работы ХП, пока открыт SqlDataReader работа ХП считается незавершенной.
+            </remarks>
+            <param name="comdText">Текст запроса или название ХП</param>
+            <param name="type">Тип команыды - текст или хранимая процедура</param>
+            <param name="connectionString">Строка подключения</param>
+            <param name="parameters">Входные значения</param>
+            <param name="parametersOut">Выходные параметры, для хп автоматически формируется возвращаемое значение(@RETURN_VALUE)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.#ctor(System.String,System.Int32,System.Data.CommandType,System.String)">
+            <summary>
+                Конструктор DBReader для часто используемой команды с единственным параметром @id
+            </summary>
+            <remarks>
+                Имя SQL параметра должно быть строго @id
+            </remarks>
+            <param name="comdText">Текст запроса или название ХП, должны содержать строго один параметр @id в нижнем регистре</param>
+            <param name="id"> Значение параметра @id типа int</param>
+            <param name="type">Тип команыды - текст или хранимая процедура</param>
+            <param name="connectionString">Строка подключения</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.#ctor(System.String,System.Data.CommandType,System.String,System.Tuple{System.String,System.Object}[])">
+            <summary>
+                Конструктор DBReader для небольшого количества параметров
+            </summary>
+            <param name="comdText">Текст запроса или название ХП, должны содержать строго один параметр @id в нижнем регистре</param>
+            <param name="type">Тип команыды - текст или хранимая процедура</param>
+            <param name="connectionString">Строка подключения</param>
+            <param name="pars">Перечисление параметров</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.Dispose">
+            <summary>
+                Освобождает ресурсы, используемые объектом DBReader
+            </summary>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.ExecuteReader(System.String,System.Data.CommandType,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+                Выполнить SQL инструкцию и получить DataReader
+            </summary>
+            <param name="comdText">Текст запроса или название ХП</param>
+            <param name="type">Тип команыды - текст или хранимая процедура</param>
+            <param name="parameters">Входные значения</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.ExecuteReader(System.String,System.Data.CommandType,System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+                Выполнить SQL инструкцию и получить DataReader. Версия с выходными параметрами
+            </summary>
+            <param name="comdText">Текст запроса или название ХП</param>
+            <param name="type">Тип команыды - текст или хранимая процедура</param>
+            <param name="parameters">Входные значения</param>
+            <param name="parametersOut">Выходные параметры, для хп автоматически формируется возвращаемое значение(@RETURN_VALUE)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.ReleaseResources">
+            <summary>
+                Высвобождение ресурсов используемых в DBReader
+            </summary>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.Finalize">
+            <summary>
+                Финализатор для забывчивых программистов
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBReader.HasRows">
+            <summary>
+                Возвращает значение, указывающее, является ли SqlDataReader содержит одну или несколько строк.
+            </summary>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetName(System.Int32)">
+            <summary>
+                Возвращает имя указанного столбца.
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetDataTypeName(System.Int32)">
+            <summary>
+                Возвращает строку, представляющую тип данных указанного столбца
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetFieldType(System.Int32)">
+            <summary>
+                Возвращает тип данных объекта столбца.
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetValue(System.Int32)">
+            <summary>
+                Возвращает значение указанного столбца в его собственном формате
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetValues(System.Object[])">
+            <summary>
+                Заполняет массив объектов значениями столбцов текущей строки
+            </summary>
+            <param name="values">Массив объектов Object, в который необходимо скопировать столбцы атрибутов.</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetOrdinal(System.String)">
+            <summary>
+                Возвращает порядковый номер столбца с заданным именем столбца
+            </summary>
+            <param name="name">Имя столбца.</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetBoolean(System.Int32)">
+            <summary>
+                Возвращает значение указанного столбца в виде логического значения
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetByte(System.Int32)">
+            <summary>
+                Возвращает значение указанного столбца в виде байта
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetBytes(System.Int32,System.Int64,System.Byte[],System.Int32,System.Int32)">
+            <summary>
+                Считывает поток байтов из указанного смещения столбца в буфер массива, начиная с заданного смещения буфера
+            </summary>
+            <param name="i">Порядковый номер столбца (начиная с нуля)</param>
+            <param name="fieldOffset">Индекс в поле, с которого начинается операция считывания</param>
+            <param name="buffer">Буфер, в который необходимо считать поток байтов</param>
+            <param name="bufferoffset">Индекс в buffer, с которого должна начинаться операция записи</param>
+            <param name="length">Максимальная длина для копирования в буфер</param>
+            <returns>Фактическое количество считанных байтов</returns>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetChar(System.Int32)">
+            <summary>
+                Возвращает значение указанного столбца в виде одного символа
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetChars(System.Int32,System.Int64,System.Char[],System.Int32,System.Int32)">
+            <summary>
+                Считывает поток символов из заданного смещения столбца в буфер как массив, начиная с заданного смещения буфера
+            </summary>
+            <param name="i">Порядковый номер столбца (начиная с нуля)</param>
+            <param name="fieldoffset">Индекс в поле, с которого начинается операция считывания</param>
+            <param name="buffer">Буфер, в который необходимо считать поток байтов</param>
+            <param name="bufferoffset">Индекс в buffer, с которого должна начинаться операция записи</param>
+            <param name="length">Максимальная длина для копирования в буфер</param>
+            <returns>Фактическое количество считанных байтов</returns>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetGuid(System.Int32)">
+            <summary>
+                Возвращает значение указанного столбца как глобальный уникальный идентификатор (GUID)
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetInt16(System.Int32)">
+            <summary>
+                Возвращает значение указанного столбца в виде 16-разрядное целое число со знаком
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetInt32(System.Int32)">
+            <summary>
+                Возвращает значение указанного столбца в виде 32-разрядное целое число со знаком
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetInt64(System.Int32)">
+            <summary>
+                Возвращает значение указанного столбца в виде 64-разрядного целого числа со знаком
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetFloat(System.Int32)">
+            <summary>
+                Возвращает значение заданного столбца в виде числа с плавающей запятой одинарной точности
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetDouble(System.Int32)">
+            <summary>
+                Возвращает значение заданного столбца в виде числа с плавающей запятой двойной точности
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetString(System.Int32)">
+            <summary>
+                Возвращает значение указанного столбца в виде строки
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetDecimal(System.Int32)">
+            <summary>
+                Возвращает значение указанного столбца в виде объекта Decimal
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetDateTime(System.Int32)">
+            <summary>
+                Возвращает значение указанного столбца в виде объекта DateTime
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetData(System.Int32)">
+            <summary>
+                Возвращает IDataReader для указанного порядкового номера столбца
+            </summary>
+            <param name="i">Порядковый номер столбца.</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.IsDBNull(System.Int32)">
+            <summary>
+                Возвращает значение, указывающее, содержит ли столбец несуществующие или отсутствующие значения
+            </summary>
+            <param name="i">Порядковый номер столбца (от нуля)</param>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBReader.FieldCount">
+            <summary>
+                Возвращает число столбцов в текущей строке
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBReader.System#Data#IDataRecord#Item(System.Int32)">
+            <summary>
+                Возвращает объект по индексу
+            </summary>
+            <param name="i"> индекс объекта</param>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBReader.System#Data#IDataRecord#Item(System.String)">
+            <summary>
+                Возвращает объект по индексу
+            </summary>
+            <param name="name"> индекс объекта</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.Close">
+            <summary>
+                Закрывает подключение к базе данных и объект SqlDataReader
+            </summary>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.GetSchemaTable">
+            <summary>
+                Возвращает объект DataTable, описывающий метаданные столбцов модуля чтения данных SqlDataReader
+            </summary>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.NextResult">
+            <summary>
+                Перемещает модуль чтения данных к следующему результату при чтении результатов пакетных инструкций Transact-SQL
+            </summary>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBReader.Read">
+            <summary>
+                Перемещает SqlDataReader к следующей записи
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBReader.Depth">
+            <summary>
+                Возвращает значение, указывающее глубину вложенности для текущей строки
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBReader.IsClosed">
+            <summary>
+                Возвращает логическое значение, указывающее, является ли указанный SqlDataReader Закрыть экземпляр
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBReader.RecordsAffected">
+            <summary>
+                Возвращает номер строки изменены, вставлены или удалены инструкцией Transact-SQL
+            </summary>
+        </member>
+        <member name="T:Kesco.Lib.DALC.DBSourceAttribute">
+            <summary>
+                Класс, реализующий возможность указания для класса название источника данных таблицы/представления
+            </summary>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBSourceAttribute.#ctor(System.String)">
+            <summary>
+                Конструктор
+            </summary>
+            <param name="tableName">Название таблицы/представления, через которую происходит изменение данных</param>
+        </member>
+        <member name="M:Kesco.Lib.DALC.DBSourceAttribute.#ctor(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+                Конструктор
+            </summary>
+            <param name="tableName">Название таблицы/представления, через которую происходит изменение данных</param>
+            <param name="recordSource">Источник данных для заполнения объекта, если не указан используется tableName</param>
+            ///
+            <param name="recordsSource">
+                Источник данных для заполнения списка объектов, если не указан используется
+                tableName
+            </param>
+            <param name="documentColumnName">
+                Колонка документа
+            </param>
+            <param name="orderColumnName">Название колонки, в которой хранится порядок позиции</param>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBSourceAttribute.TableName">
+            <summary>
+                Название таблицы/представление в БД
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBSourceAttribute.RecordSource">
+            <summary>
+                Источник данных SUBQUERY их SQLQueries для получения одного объекта
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBSourceAttribute.RecordsSource">
+            <summary>
+                Источник данных SUBQUERY их SQLQueries для получения списка объектов
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBSourceAttribute.OrderColumnName">
+            <summary>
+                Название колонки, в которой хранится порядок позиции
+            </summary>
+        </member>
+        <member name="P:Kesco.Lib.DALC.DBSourceAttribute.DocumentColumnName">
+            <summary>
+                Название колонки, в которой хранится код документа
+            </summary>
+        </member>
+        <member name="T:Kesco.Lib.DALC.StringValueAttribute">
+            <summary>
+                Класс, реализующий аттрибут, которым помечается значение в Enum, для последующего получения текствого описания
+                значения Enum
+            </summary>
+        </member>
+        <member name="F:Kesco.Lib.DALC.StringValueAttribute._value">
+            <summary>
+                Значение аттрибута
+            </summary>
+        </member>
+        <member name="M:Kesco.Lib.DALC.StringValueAttribute.#ctor(System.String)">
+            <summary>
+                Метод установки значения
+            </summary>
+            <param name="value">Значение</param>
+        </member>
+        <member name="P:Kesco.Lib.DALC.StringValueAttribute.Value">
+            <summary>
+                Значение аттрибута
+            </summary>
+        </member>
+    </members>
+</doc>

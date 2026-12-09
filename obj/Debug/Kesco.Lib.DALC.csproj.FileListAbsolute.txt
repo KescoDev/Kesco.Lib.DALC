@@ -1,0 +1,10 @@
+E:\Projects\Work\Kesco.App.Web.V4.Inventory\Kesco.Lib.DALC\bin\Debug\DALC.XML
+E:\Projects\Work\Kesco.App.Web.V4.Inventory\Kesco.Lib.DALC\bin\Debug\DALC.dll
+E:\Projects\Work\Kesco.App.Web.V4.Inventory\Kesco.Lib.DALC\bin\Debug\DALC.pdb
+E:\Projects\Work\Kesco.App.Web.V4.Inventory\Kesco.Lib.DALC\bin\Debug\Log.dll
+E:\Projects\Work\Kesco.App.Web.V4.Inventory\Kesco.Lib.DALC\bin\Debug\Log.pdb
+E:\Projects\Work\Kesco.App.Web.V4.Inventory\Kesco.Lib.DALC\obj\Debug\Kesco.Lib.DALC.csproj.AssemblyReference.cache
+E:\Projects\Work\Kesco.App.Web.V4.Inventory\Kesco.Lib.DALC\obj\Debug\Kesco.Lib.DALC.csproj.CoreCompileInputs.cache
+E:\Projects\Work\Kesco.App.Web.V4.Inventory\Kesco.Lib.DALC\obj\Debug\Kesco.Li.2FA3FC94.Up2Date
+E:\Projects\Work\Kesco.App.Web.V4.Inventory\Kesco.Lib.DALC\obj\Debug\DALC.dll
+E:\Projects\Work\Kesco.App.Web.V4.Inventory\Kesco.Lib.DALC\obj\Debug\DALC.pdb
